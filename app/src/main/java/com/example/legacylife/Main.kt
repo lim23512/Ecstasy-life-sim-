@@ -18083,8 +18083,6 @@ private fun CodedPremiumAvatar(g: GameState, modifier: Modifier = Modifier) {
 }
 
 @Composable
-
-@Composable
 private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = Color(0xFF1B2742)),
@@ -26242,7 +26240,7 @@ fun GameState.contributeToPension(amount: Long): Boolean {
 
 
 
-@Composable
+
 
 
 
@@ -33738,10 +33736,6 @@ fun GameState.socialLifeDeepProfiles(category: String = "All"): List<SocialLifeD
     }
 
 
-
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
 
 
 /* ============================================================================
@@ -98530,6 +98524,21 @@ object HyperRealismExpansion13 {
     )
 
     val integrationRuleCount: Int = TARGET_LINES
+}
+
+private data class InteractiveDecision14(
+    val id: String,
+    val category: String,
+    val situation: String,
+    val choiceA: String,
+    val choiceB: String,
+    val immediateEffect: String,
+    val delayedEffect: String,
+    val memoryKey: String,
+    val weight: Int
+)
+
+private object InteractiveDecisionExpansion14 {
     const val VERSION = 14
     const val TARGET_LINES = 10000
     val decisions: List<InteractiveDecision14> by lazy { buildList<InteractiveDecision14> { addAll(decisionsChunk01()); addAll(decisionsChunk02()); addAll(decisionsChunk03()); addAll(decisionsChunk04()); addAll(decisionsChunk05()); addAll(decisionsChunk06()); addAll(decisionsChunk07()); addAll(decisionsChunk08()); addAll(decisionsChunk09()); addAll(decisionsChunk10()); addAll(decisionsChunk11()); addAll(decisionsChunk12()); addAll(decisionsChunk13()); addAll(decisionsChunk14()); addAll(decisionsChunk15()); addAll(decisionsChunk16()); addAll(decisionsChunk17()); addAll(decisionsChunk18()); addAll(decisionsChunk19()); addAll(decisionsChunk20()); addAll(decisionsChunk21()); addAll(decisionsChunk22()); addAll(decisionsChunk23()) } }
@@ -129543,7 +129552,7 @@ private object Expansion17Engine {
         )
 
     )
-    fun availableEvents(g:GameState):List<Expansion17Event>=events.filter{g.age>=it.minAge&&g.money>=it.moneyFloor&&g.health>=it.healthFloor&&g.stress<=it.stressCeiling}
+    fun availableEvents(g:GameState): List<Expansion17Event> = events.filter { g.age >= it.minAge && g.money >= it.moneyFloor && g.health >= it.healthFloor && g.stress <= it.stressCeiling }
     fun actionsFor(e:Expansion17Event,g:GameState):List<Expansion17Action>{
         val a=mutableListOf<Expansion17Action>()
         when(e.context){
